@@ -2,16 +2,16 @@ export const CALENDLY = 'https://calendly.com/sushrutmishra/sushrut-1on1';
 export const EMAIL = 'hello@vcmedialabs.com';
 
 export const clients = [
-  { name: 'Bito', src: '/Logo-Bito-Black-cropped.svg' },
-  { name: 'Virtu AI', src: '' },
-  { name: 'Pilot West', src: '/logo_full.png' },
-  { name: 'Hutte', src: '/hutte_io_logo.jpeg' },
-  { name: 'Fountane', src: '/fountane_logo.jpeg' },
-  { name: 'Woodpecker', src: '/screenshot1.png' },
-  { name: 'TextLink', src: '/screenshot2.png' },
-  { name: 'FuelEd', src: '/images.png' },
-  { name: 'RevSolutions', src: '/RevSolutions.png' },
-  { name: 'EA Solutions', src: '/1718870553007.jpeg' },
+  { name: 'Bito', src: '/Logo-Bito-Black-cropped.svg', h: 50, w: 160 },
+  { name: 'Virtu AI', src: '/virtu-logo.webp', h: 34, w: 150, invert: true },
+  { name: 'Pilot West', src: '/logo_full.png', h: 40, w: 180 },
+  { name: 'Hutte', src: '/hutte_io_logo.jpeg', h: 68, w: 150 },
+  { name: 'Fountane', src: '/fountane_logo.jpeg', h: 68, w: 150 },
+  { name: 'Woodpecker', src: '/screenshot1.png', h: 96, w: 200 },
+  { name: 'TextLink', src: '/screenshot2.png', h: 96, w: 200 },
+  { name: 'FuelEd', src: '/images.png', h: 76, w: 150 },
+  { name: 'RevSolutions', src: '/RevSolutions.png', h: 44, w: 180 },
+  { name: 'EA Solutions', src: '/1718870553007.jpeg', h: 76, w: 150 },
 ];
 
 export const outcomes = [
@@ -33,32 +33,37 @@ export const outcomes = [
 ] as const;
 
 export const stats = [
-  { value: 150, suffix: 'M+', label: 'Views generated', note: 'across client content on LinkedIn and X' },
-  { value: 100, suffix: 'K+', label: 'Followers earned', note: 'for the founders we write for' },
-  { value: 1000, suffix: '+', label: 'MQLs generated', note: 'from organic content and outbound' },
-  { value: 500, suffix: '+', label: 'Calls booked', note: 'on client calendars' },
+  { value: 180, suffix: 'M+', label: 'Views generated' },
+  { value: 125, suffix: 'K+', label: 'Followers earned' },
+  { value: 1150, suffix: '+', label: 'MQLs generated' },
+  { value: 700, suffix: '+', label: 'Calls booked' },
 ];
 
 export const services = [
   {
+    key: 'founder',
+    title: 'Founder-led marketing',
+    desc: 'We build your personal brand on LinkedIn and X: profile, positioning and posts written in your voice, so buyers know you before the first call.',
+  },
+  {
+    key: 'employee',
+    title: 'Employee-led marketing',
+    desc: 'We turn your team into a channel. Several voices on LinkedIn and X, each with their own angle, all pointing back to the company.',
+  },
+  {
+    key: 'seo',
+    title: 'SEO',
+    desc: 'Technical SEO, topic clusters and content refreshes, so you rank for the searches your buyers are already making.',
+  },
+  {
+    key: 'aeo',
+    title: 'AI visibility (AEO)',
+    desc: 'We get your brand named and cited when buyers ask ChatGPT, Perplexity, Gemini or Google AI Overviews, and we track where you show up.',
+  },
+  {
     key: 'content',
     title: 'Content marketing',
     desc: 'We create high-converting content that builds your brand, attracts your ideal customers, and turns them into qualified leads.',
-  },
-  {
-    key: 'founder',
-    title: 'Founder branding',
-    desc: 'We help you build a strong personal brand through thought leadership content, social media presence, and strategic positioning.',
-  },
-  {
-    key: 'allbound',
-    title: 'Allbound lead generation',
-    desc: 'We layer SEO, paid ads, content syndication, cold email and LinkedIn outreach to keep your pipeline overflowing.',
-  },
-  {
-    key: 'gtm',
-    title: 'Go-to-market strategy',
-    desc: "We analyze your market and competitors, define your positioning, pick the highest-impact channels, and set clear milestones and dashboards so you always know you're on track.",
   },
   {
     key: 'community',
@@ -66,11 +71,27 @@ export const services = [
     desc: 'We create tutorials, code samples, and deep-dive articles, host forums and virtual events, and nurture relationships so developers become your biggest advocates.',
   },
   {
+    key: 'gtm',
+    title: 'Go-to-market strategy',
+    desc: "We analyze your market and competitors, define your positioning, pick the highest-impact channels, and set clear milestones and dashboards so you always know you're on track.",
+  },
+  {
     key: 'analytics',
     title: 'Growth analytics',
     desc: 'We set up tracking, build dashboards, and analyze data to optimize your marketing funnel and maximize ROI on every channel.',
   },
 ] as const;
+
+export const search = [
+  {
+    title: 'SEO',
+    points: ['Technical SEO and site health', 'Topic clusters built around what your buyers search', 'Audits and refreshes for the pages you already have'],
+  },
+  {
+    title: 'AI visibility (AEO)',
+    points: ['Getting your brand cited in ChatGPT, Perplexity, Gemini and Google AI Overviews', 'Content structured so an AI answer can quote it', 'Tracking where you show up, and where competitors do'],
+  },
+];
 
 export const steps = [
   {
@@ -128,7 +149,6 @@ export const quotes = [
 
 export const receipts = [
   { src: '/proof/metrics-dashboard.jpg', alt: 'HubSpot pipeline and LinkedIn performance dashboard', w: 1932, h: 1518, cap: '$3M in deal amount on HubSpot after the Virtu AI launch' },
-  { src: '/proof/praise-organic.png', alt: 'Slack thread about a first organic discovery call', w: 902, h: 422, cap: 'First organic discovery call, from content' },
   { src: '/proof/post-virtu-launch-aditya.webp', alt: "Aditya Siripragada's LinkedIn post launching Virtu AI", w: 912, h: 812, cap: 'Virtu AI launch post: 604 reactions, 239 comments, 50 reposts, all organic' },
   { src: '/proof/praise-calls.png', alt: 'Client message about calls booked', w: 472, h: 253, cap: '' },
   { src: '/proof/praise-alexis.png', alt: 'Slack messages from Alexis Kantor', w: 1872, h: 546, cap: 'Alexis Kantor, Co-Founder & CEO, Virtu AI' },
@@ -137,37 +157,31 @@ export const receipts = [
   { src: '/proof/praise-client.png', alt: 'Client message about a first organic client from LinkedIn', w: 1220, h: 168, cap: 'First organic client from LinkedIn' },
 ];
 
-export const team = [
-  {
-    name: 'Sushrut Mishra',
-    role: 'Co-founder',
-    does: 'Branding, content marketing, technical writing',
-    img: '/team/sushrut.jpg',
-    linkedin: 'https://www.linkedin.com/in/sushrutkm',
-    x: 'https://x.com/sushrutkm',
-  },
-  {
-    name: 'Yashika Sharma',
-    role: 'Co-founder',
-    does: 'Lead generation, sales assets, customer acquisition',
-    img: '/team/yashika.png',
-    linkedin: 'https://www.linkedin.com/in/yashika-s-15852618b/',
-    x: 'https://x.com/yayyashika',
-  },
-];
+export const founder = {
+  name: 'Sushrut Mishra',
+  role: 'Founder',
+  does: 'Branding, content marketing, technical writing',
+  bio: 'Developer turned marketer. I started VCMedia Labs in 2023 to help B2B tech companies get seen on LinkedIn and X, and found on Google and in AI answers.',
+  img: '/team/sushrut.jpg',
+  links: [
+    { t: 'LinkedIn', href: 'https://www.linkedin.com/in/sushrutkm' },
+    { t: 'X', href: 'https://x.com/sushrutkm' },
+    { t: 'sushrutmishra.com', href: 'https://sushrutmishra.com' },
+  ],
+};
 
 export const whyUs = [
   {
-    title: 'Unlimited high-intent prospecting to book qualified calls',
-    body: 'With a qualified team of SDRs, we use trigger events to filter for the prospects that need your product and services.',
+    title: 'Founder- and employee-led marketing on LinkedIn and X',
+    body: 'Your founders and your team become the channel. A hyper-personalised content system, written around each person\'s story and voice, posted on a fixed rhythm.',
   },
   {
-    title: 'A transferable system that gets you leads with or without us',
+    title: 'SEO and AEO, so buyers find you when they go looking',
+    body: 'On Google, and in the answers they get from ChatGPT, Perplexity and Gemini. Social builds the trust, search brings in the people already in the market.',
+  },
+  {
+    title: 'A transferable system that works with or without us',
     body: 'The system is built to be handed over. You keep getting leads whether we stay on or not.',
-  },
-  {
-    title: 'A hyper-personalised content system to build a personal brand',
-    body: 'Content written around your story and your voice, so you stand out in your industry.',
   },
 ];
 

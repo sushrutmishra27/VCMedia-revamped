@@ -114,6 +114,11 @@ body {
   opacity: 0.72;
   transition: opacity 0.25s, filter 0.25s;
 }
+.logo-cell.logo-invert img,
+.logo-cell.logo-invert:hover img {
+  filter: brightness(0);
+  mix-blend-mode: normal;
+}
 .logo-cell:hover img {
   filter: none;
   opacity: 1;

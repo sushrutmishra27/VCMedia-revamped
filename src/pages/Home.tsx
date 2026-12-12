@@ -2,9 +2,9 @@ import { animate, motion, useInView, useScroll, useTransform, type MotionValue }
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Head, Reveal, Rule } from '../components/Chrome';
-import { CALENDLY, cases, clients, faq, outcomes, quotes, receipts, services, stats, steps, team, whyUs } from '../data';
+import { CALENDLY, cases, clients, faq, founder, outcomes, quotes, receipts, search, services, stats, steps, whyUs } from '../data';
 import { CaseGraphic } from '../graphics/CaseGraphics';
-import { OutcomeGraphic, PostAnatomy, ServiceGlyph, StepGraphic } from '../graphics/Diagrams';
+import { OutcomeGraphic, PostAnatomy, SearchGraphic, ServiceGlyph, StepGraphic } from '../graphics/Diagrams';
 import PipelineField from '../graphics/PipelineField';
 
 function Hero() {
@@ -12,13 +12,13 @@ function Hero() {
     <section className="relative z-10 pt-[120px] md:pt-[160px]">
       <div className="shell text-center">
         <Reveal>
-          <p className="label">Content marketing · Founder branding · Allbound lead generation</p>
+          <p className="label">Founder-led marketing · Employee-led marketing · SEO · AI visibility</p>
           <h1 className="display mx-auto mt-7 max-w-[1120px] text-[2.7rem] sm:text-6xl md:text-[5.2rem]" style={{ textWrap: 'balance' } as any}>
             <span className="text-ink/40">Turn content marketing into</span> <br className="hidden md:block" />
             predictable MQLs and SQLs.
           </h1>
-          <p className="mx-auto mt-7 max-w-[620px] text-[17px] leading-relaxed text-ink/65 md:text-[19px]">
-            Use our expertise in high-converting marketing strategies to build your brand, scale your qualified leads pipeline, and grow your business.
+          <p className="mx-auto mt-7 max-w-[660px] text-[17px] leading-relaxed text-ink/65 md:text-[19px]">
+            We run founder- and employee-led marketing on LinkedIn and X, plus SEO and AI visibility, to build your brand, scale your qualified leads pipeline, and grow your business.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a href="#book" className="btn-ink">
@@ -32,12 +32,6 @@ function Hero() {
       </div>
       <Reveal delay={0.15} className="shell mt-14 md:mt-20">
         <div className="relative border border-line bg-white/60">
-          <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <span className="label">How content becomes pipeline</span>
-            <span className="label flex items-center gap-2">
-              <span className="blink h-1.5 w-1.5 rounded-full bg-red" /> Live
-            </span>
-          </div>
           <PipelineField />
         </div>
       </Reveal>
@@ -52,8 +46,8 @@ function Clients() {
         <p className="label text-center">Trusted by the industry leaders</p>
         <div className="mt-10 grid grid-cols-2 border-l border-t border-line sm:grid-cols-5">
           {clients.map((c) => (
-            <div key={c.name} className="logo-cell flex h-[104px] items-center justify-center border-b border-r border-line bg-paper px-6" title={c.name}>
-              {c.src ? <img src={c.src} alt={c.name} className="max-h-[46px] max-w-[130px] object-contain" loading="lazy" /> : <span className="text-[22px] font-semibold tracking-tight text-ink/70">{c.name}</span>}
+            <div key={c.name} className={`logo-cell flex h-[112px] items-center justify-center border-b border-r border-line bg-paper px-4 md:h-[128px] ${'invert' in c ? 'logo-invert' : ''}`} title={c.name}>
+              <img src={c.src} alt={c.name} className="object-contain" style={{ maxHeight: c.h, maxWidth: `min(${c.w}px, 100%)`, height: c.h, width: 'auto' }} loading="lazy" />
             </div>
           ))}
         </div>
@@ -71,10 +65,6 @@ function About() {
             <div className="absolute -left-3 -top-3 h-6 w-6 border-l border-t border-ink" />
             <div className="absolute -bottom-3 -right-3 h-6 w-6 border-b border-r border-ink" />
             <img src="/photo123.jpg" alt="Clay figures of two marketers working at their desks" className="aspect-square w-full border border-line object-cover" loading="lazy" />
-            <figcaption className="label mt-4 flex justify-between">
-              <span>Us, in clay</span>
-              <span>Fig. 1</span>
-            </figcaption>
           </figure>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-7">
@@ -83,7 +73,7 @@ function About() {
             <span className="text-ink/40">We call ourselves</span> Growth Architects.
           </h2>
           <p className="mt-7 text-[18px] leading-[1.65] text-ink/75 md:text-[20px]">
-            Think of us as the mechanics for your startup's growth machine: we slot together branding and content marketing, allbound lead generation and go-to-market strategy, then fine-tune every part until leads flow and launches land.
+            Think of us as the mechanics for your startup's growth machine: we slot together founder- and employee-led marketing on LinkedIn and X, content marketing, SEO and AI visibility, then fine-tune every part until leads flow and launches land.
           </p>
           <p className="mt-5 text-[18px] leading-[1.65] text-ink/75 md:text-[20px]">We sweat the details behind the scenes so you don't have to.</p>
         </Reveal>
@@ -92,7 +82,7 @@ function About() {
       <div className="shell mt-24 md:mt-32">
         <Reveal>
           <h3 className="display max-w-4xl text-[1.9rem] sm:text-4xl md:text-[2.7rem]">
-            We craft content marketing strategies, build magnetic founder brands and optimize lead-generation funnels, <span className="text-ink/40">so:</span>
+            We build magnetic founder and employee brands on LinkedIn and X, and get you found on Google and in AI answers, <span className="text-ink/40">so:</span>
           </h3>
         </Reveal>
         <div className="mt-12 grid border-l border-t border-line md:grid-cols-3">
@@ -245,12 +235,12 @@ function Services() {
   return (
     <section id="services" className="relative z-10 py-20 md:py-28">
       <div className="shell">
-        <Head label="Our services" title={<>Six parts <span className="text-ink/40">of one growth machine.</span></>} />
-        <div className="mt-14 grid border-l border-t border-line sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
+        <Head label="Our services" title={<>What we run for you, <span className="text-ink/40">from LinkedIn to AI answers.</span></>} />
+        <div className="mt-14 grid border-l border-t border-line sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
           {services.map((s, i) => (
-            <Reveal key={s.key} delay={(i % 3) * 0.08} className="group border-b border-r border-line bg-paper p-8 transition-colors duration-300 hover:bg-coal hover:text-paper md:p-10">
+            <Reveal key={s.key} delay={(i % 4) * 0.08} className="group border-b border-r border-line bg-paper p-7 transition-colors duration-300 hover:bg-coal hover:text-paper md:p-8">
               <ServiceGlyph k={s.key} />
-              <h3 className="display mt-10 text-[1.9rem]">{s.title}</h3>
+              <h3 className="display mt-10 text-[1.75rem] leading-[1.1]">{s.title}</h3>
               <p className="mt-3 text-[15.5px] leading-relaxed text-ink/65 transition-colors duration-300 group-hover:text-paper/70">{s.desc}</p>
             </Reveal>
           ))}
@@ -292,9 +282,9 @@ function Proof() {
   const up = useTransform(scrollYProgress, [0, 1], [70, -70]);
   const down = useTransform(scrollYProgress, [0, 1], [-50, 50]);
   const cols = [
-    [receipts[0], receipts[3], receipts[7]],
-    [receipts[2], receipts[4]],
-    [receipts[1], receipts[5], receipts[6]],
+    [receipts[0], receipts[2], receipts[6]],
+    [receipts[1], receipts[3]],
+    [receipts[4], receipts[5]],
   ];
   return (
     <section id="proof" className="relative z-10 py-20 md:py-28">
@@ -325,31 +315,64 @@ function Proof() {
   );
 }
 
-function Team() {
+function Founder() {
   return (
     <section className="relative z-10 py-20 md:py-28">
-      <div className="shell">
-        <Head label="The team" title={<>Two founders. <span className="text-ink/40">One for the brand, one for the pipeline.</span></>} />
-        <div className="mx-auto mt-14 grid max-w-4xl border-l border-t border-line sm:grid-cols-2 md:mt-20">
-          {team.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.1} className="group border-b border-r border-line bg-paper p-6 md:p-8">
-              <div className="overflow-hidden border border-line">
-                <img src={t.img} alt={t.name} className="aspect-[4/4.4] w-full object-cover object-top grayscale transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0" loading="lazy" />
-              </div>
-              <p className="label mt-6">{t.role}</p>
-              <h3 className="display mt-2 text-[2rem]">{t.name}</h3>
-              <p className="mt-2 text-[15.5px] text-ink/65">{t.does}</p>
-              <div className="mt-5 flex gap-5 text-[14.5px] font-medium">
-                <a href={t.linkedin} target="_blank" rel="noreferrer" className="border-b border-ink/25 pb-0.5 hover:border-red hover:text-red">
-                  LinkedIn
-                </a>
-                <a href={t.x} target="_blank" rel="noreferrer" className="border-b border-ink/25 pb-0.5 hover:border-red hover:text-red">
-                  X
-                </a>
-              </div>
-            </Reveal>
-          ))}
+      <div className="shell grid items-center gap-10 md:grid-cols-12 md:gap-16">
+        <Reveal className="md:col-span-4">
+          <div className="group relative mx-auto max-w-[340px] md:mx-0">
+            <div className="absolute -left-3 -top-3 h-6 w-6 border-l border-t border-ink" />
+            <div className="absolute -bottom-3 -right-3 h-6 w-6 border-b border-r border-ink" />
+            <div className="overflow-hidden border border-line">
+              <img src={founder.img} alt={founder.name} className="aspect-square w-full object-cover grayscale transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0" loading="lazy" />
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1} className="md:col-span-8">
+          <p className="label">The founder</p>
+          <h2 className="display mt-5 text-[2.3rem] sm:text-5xl md:text-[3.6rem]">{founder.name}</h2>
+          <p className="mt-6 max-w-xl text-[18px] leading-[1.65] text-ink/75 md:text-[20px]">{founder.bio}</p>
+          <p className="label mt-7">{founder.does}</p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium">
+            {founder.links.map((l) => (
+              <a key={l.t} href={l.href} target="_blank" rel="noreferrer" className="border-b border-ink/25 pb-0.5 hover:border-red hover:text-red">
+                {l.t}
+              </a>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Search() {
+  return (
+    <section id="search" className="relative z-10 py-20 md:py-28">
+      <div className="shell grid items-center gap-12 md:grid-cols-2 md:gap-20">
+        <div>
+          <Head center={false} label="SEO and AI visibility" title={<>Seen on LinkedIn and X. <span className="text-ink/40">Found on Google and in AI answers.</span></>} sub="Founder- and employee-led content builds the trust. Search and AI answers bring in the buyers who are already looking. We run both, so one feeds the other." />
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            {search.map((g) => (
+              <Reveal key={g.title}>
+                <h3 className="display text-[1.7rem]">{g.title}</h3>
+                <ul className="mt-3">
+                  {g.points.map((t) => (
+                    <li key={t} className="flex gap-3 border-t border-line py-3 text-[15px] leading-snug text-ink/75 last:border-b">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-red" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
         </div>
+        <Reveal delay={0.1} className="relative border border-line bg-white p-4 sm:p-8">
+          <div className="absolute -left-px -top-px h-5 w-5 border-l border-t border-ink" />
+          <div className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-ink" />
+          <SearchGraphic />
+        </Reveal>
       </div>
     </section>
   );
@@ -428,13 +451,15 @@ export default function Home() {
       <Rule />
       <Work />
       <System />
+      <Search />
+      <Rule />
       <Writing />
       <Rule />
       <Services />
       <Rule />
       <Proof />
       <Rule />
-      <Team />
+      <Founder />
       <Rule />
       <WhyAndFaq />
       <Rule />

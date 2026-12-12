@@ -298,12 +298,30 @@ export function ServiceGlyph({ k }: { k: string }) {
         <path d="M24,3 V6 M38,8 l-2,2 M10,8 l2,2" stroke="var(--red)" />
       </>
     ),
-    allbound: (
+    employee: (
       <>
-        <circle cx="24" cy="24" r="6" />
-        <path d="M4,24 H14 M11,20 l4,4 l-4,4" />
-        <path d="M34,24 H44 M40,20 l4,4 l-4,4" stroke="var(--red)" />
-        <path d="M24,4 V14 M20,11 l4,4 l4,-4 M24,44 V34" />
+        <circle cx="24" cy="12" r="5" stroke="var(--red)" />
+        <path d="M15,28 a9,8 0 0 1 18,0" stroke="var(--red)" />
+        <circle cx="9" cy="24" r="4" />
+        <path d="M2,38 a7,7 0 0 1 14,0" />
+        <circle cx="39" cy="24" r="4" />
+        <path d="M32,38 a7,7 0 0 1 14,0" />
+        <path d="M6,44 H42" strokeDasharray="2 3" />
+      </>
+    ),
+    seo: (
+      <>
+        <circle cx="20" cy="20" r="14" />
+        <path d="M30,30 L44,44" />
+        <path d="M13,26 V21 M20,26 V16" />
+        <path d="M27,26 V12" stroke="var(--red)" />
+      </>
+    ),
+    aeo: (
+      <>
+        <path d="M5,7 H43 V33 H22 L13,42 V33 H5 Z" />
+        <path d="M12,16 H36 M12,23 H27" />
+        <rect x="30" y="20" width="7" height="6" stroke="var(--red)" />
       </>
     ),
     gtm: (
@@ -336,6 +354,67 @@ export function ServiceGlyph({ k }: { k: string }) {
     <svg viewBox="0 0 48 48" className="h-16 w-16" fill="none" stroke="currentColor" strokeWidth="1">
       {p[k]}
     </svg>
+  );
+}
+
+/* ---------- search and AI answers ---------- */
+
+export function SearchGraphic() {
+  const engines = ['CHATGPT', 'PERPLEXITY', 'GEMINI', 'AI OVERVIEWS'];
+  return (
+    <motion.svg viewBox="0 0 560 400" className="h-auto w-full" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.35 }} fill="none" stroke="currentColor" strokeWidth="1">
+      <motion.rect x="20" y="16" width="520" height="46" rx="23" variants={draw} />
+      <motion.circle cx="48" cy="38" r="7" variants={draw} custom={1} />
+      <motion.path d="M53,43 L59,49" variants={draw} custom={1} />
+      <motion.text x="74" y="43" fill="currentColor" stroke="none" style={{ ...mono, fontSize: 12 }} variants={fade} custom={2}>
+        BEST TOOL FOR YOUR CATEGORY
+      </motion.text>
+      <rect x="296" y="29" width="1.5" height="18" fill="var(--red)" stroke="none" className="blink" />
+
+      <T x="20" y="96" custom={3} opacity=".6">
+        GOOGLE
+      </T>
+      {[0, 1, 2].map((i) => (
+        <motion.g key={i} variants={fade} custom={4 + i}>
+          <rect x="20" y={108 + i * 76} width="240" height="64" stroke={i === 0 ? 'var(--red)' : 'currentColor'} opacity={i === 0 ? 1 : 0.35} />
+          <text x="34" y={134 + i * 76} fill={i === 0 ? 'var(--red)' : 'currentColor'} stroke="none" style={{ ...serif, fontSize: 22 }} opacity={i === 0 ? 1 : 0.4}>
+            {i + 1}
+          </text>
+          <path d={`M60,${128 + i * 76} H${i === 0 ? 200 : 180 - i * 20}`} strokeWidth={i === 0 ? 2 : 1} opacity={i === 0 ? 1 : 0.4} />
+          <path d={`M60,${142 + i * 76} H236 M60,${154 + i * 76} H${190 - i * 18}`} opacity=".3" />
+          {i === 0 && (
+            <text x="246" y="124" textAnchor="end" fill="var(--red)" stroke="none" style={mono}>
+              YOU
+            </text>
+          )}
+        </motion.g>
+      ))}
+
+      <T x="300" y="96" custom={5} opacity=".6">
+        AI ANSWER
+      </T>
+      <motion.rect x="300" y="108" width="240" height="216" variants={draw} custom={5} />
+      {[0, 1, 2, 3, 4, 5].map((k) => (
+        <motion.path key={k} d={`M316,${132 + k * 16} H${k % 3 === 2 ? 470 : 524}`} opacity=".3" variants={draw} custom={6 + k * 0.5} />
+      ))}
+      <motion.path d="M316,180 H420" stroke="var(--red)" strokeWidth="2" variants={draw} custom={9} />
+      <motion.g variants={fade} custom={10}>
+        <rect x="316" y="240" width="126" height="26" stroke="var(--red)" />
+        <text x="326" y="257" fill="var(--red)" stroke="none" style={mono}>
+          1 YOURBRAND.COM
+        </text>
+        <rect x="316" y="278" width="96" height="26" opacity=".35" />
+        <path d="M326,291 H400" opacity=".3" />
+        <rect x="424" y="278" width="80" height="26" opacity=".35" />
+        <path d="M434,291 H492" opacity=".3" />
+      </motion.g>
+      {engines.map((e, i) => (
+        <T key={e} x={300 + (i % 2) * 124} y={350 + Math.floor(i / 2) * 20} custom={11 + i} opacity=".6">
+          {e}
+        </T>
+      ))}
+      <motion.path d="M260,140 C280,140 280,253 316,253" strokeDasharray="2 4" variants={draw} custom={10} />
+    </motion.svg>
   );
 }
 
