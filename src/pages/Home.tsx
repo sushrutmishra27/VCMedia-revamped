@@ -13,8 +13,8 @@ function Hero() {
       <div className="shell text-center">
         <Reveal>
           <p className="label">Founder-led marketing · Employee-led marketing · SEO · AI visibility</p>
-          <h1 className="display mx-auto mt-7 max-w-[1120px] text-[2.7rem] sm:text-6xl md:text-[5.2rem]" style={{ textWrap: 'balance' } as any}>
-            <span className="text-ink/40">Turn content marketing into</span> <br className="hidden md:block" />
+          <h1 className="display mx-auto mt-7 max-w-[1120px] text-[2.7rem] sm:text-[3.4rem] md:text-[4rem] lg:text-[5.2rem]" style={{ textWrap: 'balance' } as any}>
+            <span className="text-ink/40">Turn content marketing into</span> <br className="hidden lg:block" />
             predictable MQLs and SQLs.
           </h1>
           <p className="mx-auto mt-7 max-w-[660px] text-[17px] leading-relaxed text-ink/65 md:text-[19px]">
